@@ -1,0 +1,6 @@
+{
+  "name": "TravelHalu",
+  "description": "Website parodi agen perjalanan super mewah bergaya OTA dengan slogan Wujudkan Liburan Sultan Tanpa Batas Saldo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
