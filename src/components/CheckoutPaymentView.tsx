@@ -215,8 +215,8 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
 
   const selectedMethod =
     PAYMENT_METHODS.find((m) => m.id === selectedPayId) ?? PAYMENT_METHODS[0];
-  const isHaluPayInsufficient =
-    selectedMethod.id === 'halupay' && balanceTriliun < totalInTriliun;
+  const isBlackCard = selectedMethod.id === 'blackcard';
+  const isBalanceInsufficient = !isBlackCard && balanceTriliun < totalInTriliun;
 
   const agentBriefing = getAgentBriefing({
     category: mode === 'jasa' ? 'jasa' : (listing?.category ?? 'pesawat'),
@@ -254,7 +254,7 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
       .map((a) => a.name);
 
     const paymentLabel = selectedMethod.name;
-    const deduct = selectedMethod.id === 'halupay' ? totalInTriliun : 0;
+    const deduct = isBlackCard ? 0 : totalInTriliun;
 
     if (mode === 'jasa' && jasaItem) {
       const contract: ServiceContract = {
@@ -398,7 +398,7 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
   };
 
   const handlePayClick = () => {
-    if (isHaluPayInsufficient) return;
+    if (isBalanceInsufficient) return;
     if (
       selectedMethod.group === 'qris' ||
       selectedMethod.group === 'bank' ||
@@ -1278,37 +1278,47 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
                   );
                 })}
 
-                <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-center gap-2.5 text-xs font-bold text-amber-900">
-                  <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Simulasi Pembayaran Virtual — Rp 0 (Hanya Hiburan)</span>
+                <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-center justify-between gap-2.5 text-xs font-bold text-amber-900">
+                  <div className="flex items-center gap-2.5">
+                    <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>Simulasi Pembayaran Virtual — Rp 0 (Hanya Hiburan)</span>
+                  </div>
+                  <span className="font-mono-tabular text-amber-800 shrink-0">
+                    Saldo: {formatTriliunBalance(balanceTriliun)}
+                  </span>
                 </div>
 
-                {isHaluPayInsufficient && (
-                  <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 space-y-2 text-xs text-rose-900">
-                    <div className="font-extrabold">
-                      Saldo HaluPay tidak cukup ({formatTriliunBalance(balanceTriliun)}).
+                {isBalanceInsufficient && (
+                  <div className="rounded-xl bg-rose-50 border border-rose-200 p-4 space-y-2 text-xs text-rose-900">
+                    <div className="text-sm font-extrabold text-rose-950">
+                      Waduh.. kamu lagi miskin!
                     </div>
-                    <p className="text-rose-800">
-                      Silakan isi saldo terlebih dahulu lewat Bank-Bankan di menu Akun, atau pilih metode pembayaran lain di atas.
+                    <p className="text-rose-800 leading-relaxed">
+                      Isi dompet mu di bagian akun agar bisa menyelesaikan transaksi!
                     </p>
-                    {onGoToAkun && (
-                      <button
-                        type="button"
-                        onClick={onGoToAkun}
-                        className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer"
-                      >
-                        Isi Saldo di Bank-Bankan →
-                      </button>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      {onGoToAkun && (
+                        <button
+                          type="button"
+                          onClick={onGoToAkun}
+                          className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer"
+                        >
+                          Isi Dompet di Bagian Akun →
+                        </button>
+                      )}
+                      <span className="text-[11px] font-semibold text-rose-700">
+                        Atau pilih Black Card Unlimited di atas.
+                      </span>
+                    </div>
                   </div>
                 )}
 
                 <button
                   type="button"
-                  disabled={isHaluPayInsufficient}
+                  disabled={isBalanceInsufficient}
                   onClick={handlePayClick}
                   className={`w-full min-h-[52px] rounded-xl font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-transform ${
-                    isHaluPayInsufficient
+                    isBalanceInsufficient
                       ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
                       : 'th-btn-cta active:scale-[0.99] cursor-pointer'
                   }`}

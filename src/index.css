@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root,
+[data-theme="biru-healing"],
 [data-theme="biru-traveloka"],
 [data-theme="diamond-minecraft"] {
   --th-primary: #0194f3;

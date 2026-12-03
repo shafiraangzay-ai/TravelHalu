@@ -13,7 +13,19 @@ export function formatMiliarShort(miliar: number): string {
 
 export function formatTriliunBalance(triliun: number): string {
   if (triliun <= 0) return 'Rp 0';
-  return `Rp ${triliun.toLocaleString('id-ID', { maximumFractionDigits: 3 })} Triliun`;
+  if (triliun >= 1) {
+    return `Rp ${triliun.toLocaleString('id-ID', { maximumFractionDigits: 3 })} Triliun`;
+  }
+  const miliar = Math.round(triliun * 1_000_000) / 1_000;
+  if (miliar >= 1) {
+    return `Rp ${miliar.toLocaleString('id-ID', { maximumFractionDigits: 3 })} Miliar`;
+  }
+  const juta = Math.round(triliun * 1_000_000);
+  if (juta >= 1) {
+    return `Rp ${juta.toLocaleString('id-ID')} Juta`;
+  }
+  const full = Math.round(triliun * 1_000_000_000_000);
+  return 'Rp ' + full.toLocaleString('id-ID');
 }
 
 export function generateBookingCode(): string {

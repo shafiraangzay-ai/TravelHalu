@@ -17,11 +17,11 @@ export const LOCKED_CUSTOMER_ADDRESS = 'Jln. ImajinasiKu No. 67';
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
-    id: 'biru-traveloka',
-    name: 'Biru Traveloka',
+    id: 'biru-healing',
+    name: 'Biru Healing',
     swatch: '#0194F3',
     accentSwatch: '#FF5E1F',
-    desc: 'Biru cerah ikonik Traveloka & aksen oranye',
+    desc: 'Biru cerah menyegarkan untuk mood liburan & aksen oranye',
   },
   {
     id: 'emerald-sultan',

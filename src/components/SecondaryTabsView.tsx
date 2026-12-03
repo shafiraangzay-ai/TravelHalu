@@ -670,12 +670,26 @@ export const AkunView: React.FC<AkunViewProps> = ({
   onReopenWelcome,
 }) => {
   const [topUpOpen, setTopUpOpen] = useState(false);
-  const [selectedTopUp, setSelectedTopUp] = useState(500);
+  const [topUpValue, setTopUpValue] = useState<string>('10');
+  const [topUpUnit, setTopUpUnit] = useState<'juta' | 'miliar' | 'triliun'>('triliun');
   const [sourceName, setSourceName] = useState('BCW (Bank Central Wacana)');
   const [topUpSuccess, setTopUpSuccess] = useState(false);
+  const [topUpError, setTopUpError] = useState('');
 
   const [confirmAction, setConfirmAction] = useState<ConfirmActionType | null>(null);
   const [feedbackMessage, setFeedbackMessage] = useState('');
+
+  const parsedTopUpNum = Math.max(0, Number(topUpValue.replace(',', '.')) || 0);
+  const topUpMultiplier =
+    topUpUnit === 'juta'
+      ? 1_000_000
+      : topUpUnit === 'miliar'
+        ? 1_000_000_000
+        : 1_000_000_000_000;
+  const topUpRupiah = Math.round(parsedTopUpNum * topUpMultiplier);
+  const topUpTriliun = topUpRupiah / 1_000_000_000_000;
+  const isValidTopUp =
+    topUpRupiah >= 10_000_000 && topUpRupiah <= 100_000_000_000_000;
 
   const initials = settings.profileName
     .trim()
@@ -694,7 +708,12 @@ export const AkunView: React.FC<AkunViewProps> = ({
   };
 
   const handleConfirmTopUp = () => {
-    onTopUpBalance(selectedTopUp);
+    if (!isValidTopUp) {
+      setTopUpError('Nominal isi saldo minimal Rp 10 Juta dan maksimal Rp 100 Triliun.');
+      return;
+    }
+    setTopUpError('');
+    onTopUpBalance(topUpTriliun);
     setTopUpSuccess(true);
     setTimeout(() => {
       setTopUpSuccess(false);
@@ -1169,12 +1188,14 @@ export const AkunView: React.FC<AkunViewProps> = ({
           aria-modal="true"
         >
           <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 className="text-lg font-extrabold text-slate-900">
-              Isi Saldo dari Bank-Bankan
-            </h3>
-            <p className="text-xs text-slate-500">
-              Pilih Bank-Bankan pengirim dan nominal transfer simulasi ke Saldo HaluPay Anda:
-            </p>
+            <div>
+              <h3 className="text-lg font-extrabold text-slate-900">
+                Isi Saldo dari Bank-Bankan
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Minimal transfer Rp 10 Juta dan maksimal Rp 100 Triliun per transaksi simulasi.
+              </p>
+            </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-600 mb-1.5">
@@ -1193,37 +1214,96 @@ export const AkunView: React.FC<AkunViewProps> = ({
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1.5">
-                Nominal Transfer (Triliun Rupiah)
+            <div className="space-y-2.5">
+              <label className="block text-xs font-bold text-slate-600">
+                Nominal Transfer Cepat (10 Juta – 100 Triliun)
               </label>
-              <div className="grid grid-cols-4 gap-2">
-                {[50, 100, 500, 1000].map((amt) => (
-                  <button
-                    key={amt}
-                    type="button"
-                    onClick={() => setSelectedTopUp(amt)}
-                    className={`py-2.5 px-1.5 rounded-xl border text-xs font-extrabold font-mono-tabular cursor-pointer ${
-                      selectedTopUp === amt
-                        ? 'border-[var(--th-primary)] bg-[var(--th-primary-soft)] text-[var(--th-primary)]'
-                        : 'border-slate-200 text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    +{amt} T
-                  </button>
-                ))}
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { label: '10 Juta', val: '10', unit: 'juta' as const },
+                  { label: '1 Miliar', val: '1', unit: 'miliar' as const },
+                  { label: '100 Miliar', val: '100', unit: 'miliar' as const },
+                  { label: '1 Triliun', val: '1', unit: 'triliun' as const },
+                  { label: '10 Triliun', val: '10', unit: 'triliun' as const },
+                  { label: '100 Triliun', val: '100', unit: 'triliun' as const },
+                ].map((preset) => {
+                  const active = topUpValue === preset.val && topUpUnit === preset.unit;
+                  return (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => {
+                        setTopUpValue(preset.val);
+                        setTopUpUnit(preset.unit);
+                        setTopUpError('');
+                      }}
+                      className={`py-2 px-2 rounded-xl border text-xs font-extrabold font-mono-tabular cursor-pointer ${
+                        active
+                          ? 'border-[var(--th-primary)] bg-[var(--th-primary-soft)] text-[var(--th-primary)]'
+                          : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      +{preset.label}
+                    </button>
+                  );
+                })}
               </div>
+
+              <div className="flex gap-2 pt-1">
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={topUpValue}
+                  onChange={(e) => {
+                    const clean = e.target.value.replace(/[^0-9.]/g, '');
+                    setTopUpValue(clean);
+                    setTopUpError('');
+                  }}
+                  placeholder="Nominal"
+                  aria-label="Nominal isi saldo"
+                  className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-slate-300 text-sm font-bold font-mono-tabular text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--th-primary)]"
+                />
+                <select
+                  value={topUpUnit}
+                  onChange={(e) => {
+                    setTopUpUnit(e.target.value as 'juta' | 'miliar' | 'triliun');
+                    setTopUpError('');
+                  }}
+                  aria-label="Satuan nominal"
+                  className="min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 bg-white"
+                >
+                  <option value="juta">Juta</option>
+                  <option value="miliar">Miliar</option>
+                  <option value="triliun">Triliun</option>
+                </select>
+              </div>
+
+              <div className="text-[11px] font-semibold text-slate-500">
+                Akan ditambahkan:{' '}
+                <span className="font-mono-tabular font-bold text-slate-800">
+                  {isValidTopUp ? formatTriliunBalance(topUpTriliun) : 'Di luar batas (10 Juta – 100 Triliun)'}
+                </span>
+              </div>
+
+              {topUpError && (
+                <div className="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700">
+                  {topUpError}
+                </div>
+              )}
             </div>
 
             {topUpSuccess ? (
               <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center text-xs font-bold text-emerald-700">
-                Transfer +{selectedTopUp} Triliun dari {sourceName} berhasil masuk ke Saldo HaluPay!
+                Transfer +{formatTriliunBalance(topUpTriliun)} dari {sourceName} berhasil masuk!
               </div>
             ) : (
               <div className="flex gap-2.5 pt-2">
                 <button
                   type="button"
-                  onClick={() => setTopUpOpen(false)}
+                  onClick={() => {
+                    setTopUpError('');
+                    setTopUpOpen(false);
+                  }}
                   className="flex-1 min-h-[44px] rounded-xl border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer"
                 >
                   Batal

@@ -46,11 +46,15 @@ function loadStorage<T>(key: string, fallback: T): T {
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeKey>(() => {
-    const saved = loadStorage<string>('travelhalu_theme', 'biru-traveloka');
-    if (saved === 'diamond-minecraft' || saved === 'biru-travelalu') {
-      return 'biru-traveloka';
+    const saved = loadStorage<string>('travelhalu_theme', 'biru-healing');
+    if (
+      saved === 'biru-traveloka' ||
+      saved === 'diamond-minecraft' ||
+      saved === 'biru-travelalu'
+    ) {
+      return 'biru-healing';
     }
-    return (saved as ThemeKey) || 'biru-traveloka';
+    return (saved as ThemeKey) || 'biru-healing';
   });
   const [showWelcome, setShowWelcome] = useState<boolean>(true);
 
@@ -232,7 +236,7 @@ export default function App() {
 
   const handleCompleteTravelPayment = (ticket: BookingTicket, deductedTriliun: number) => {
     if (deductedTriliun > 0) {
-      setBalanceTriliun((prev) => Math.max(0, Number((prev - deductedTriliun).toFixed(3))));
+      setBalanceTriliun((prev) => Math.max(0, Number((prev - deductedTriliun).toFixed(6))));
     }
     setBookings((prev) => [ticket, ...prev]);
     setActiveTicket(ticket);
@@ -244,7 +248,7 @@ export default function App() {
 
   const handleCompleteJasaPayment = (contract: ServiceContract, deductedTriliun: number) => {
     if (deductedTriliun > 0) {
-      setBalanceTriliun((prev) => Math.max(0, Number((prev - deductedTriliun).toFixed(3))));
+      setBalanceTriliun((prev) => Math.max(0, Number((prev - deductedTriliun).toFixed(6))));
     }
     setContracts((prev) => [contract, ...prev]);
     setActiveContract(contract);
@@ -327,7 +331,7 @@ export default function App() {
     setSelectedListing(null);
     setSelectedJasa(null);
     setBalanceTriliun(0);
-    setTheme('biru-traveloka');
+    setTheme('biru-healing');
     setAppSettings(DEFAULT_SETTINGS);
     setSearchParams({
       category: 'pesawat',
