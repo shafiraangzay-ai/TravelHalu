@@ -46,17 +46,13 @@ function loadStorage<T>(key: string, fallback: T): T {
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeKey>(() => {
-    const saved = loadStorage<string>('travelhalu_theme', 'diamond-minecraft');
-    if (saved === 'biru-travelhalu') return 'diamond-minecraft';
-    return (saved as ThemeKey) || 'diamond-minecraft';
-  });
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
-    try {
-      return !localStorage.getItem('travelhalu_welcomed');
-    } catch {
-      return true;
+    const saved = loadStorage<string>('travelhalu_theme', 'biru-traveloka');
+    if (saved === 'diamond-minecraft' || saved === 'biru-travelalu') {
+      return 'biru-traveloka';
     }
+    return (saved as ThemeKey) || 'biru-traveloka';
   });
+  const [showWelcome, setShowWelcome] = useState<boolean>(true);
 
   const [activeTab, setActiveTab] = useState<MainTab>('awal');
   const [screen, setScreen] = useState<AppScreen>('home');
@@ -189,11 +185,6 @@ export default function App() {
 
   const handleCloseWelcome = () => {
     setShowWelcome(false);
-    try {
-      localStorage.setItem('travelhalu_welcomed', 'true');
-    } catch {
-      // ignore
-    }
   };
 
   const scrollToTop = () => {
@@ -335,22 +326,32 @@ export default function App() {
     setActiveContract(null);
     setSelectedListing(null);
     setSelectedJasa(null);
-    setBalanceTriliun(999);
-    setTheme('diamond-minecraft');
+    setBalanceTriliun(0);
+    setTheme('biru-traveloka');
     setAppSettings(DEFAULT_SETTINGS);
+    setSearchParams({
+      category: 'pesawat',
+      originCode: 'CGK',
+      destinationCode: 'CDG',
+      date: '2026-12-14',
+      passengers: 1,
+    });
     try {
+      localStorage.setItem('travelhalu_balance', '0');
       localStorage.removeItem('travelhalu_bookings');
       localStorage.removeItem('travelhalu_contracts');
       localStorage.removeItem('travelhalu_saved');
       localStorage.removeItem('travelhalu_plans');
       localStorage.removeItem('travelhalu_promos');
+      localStorage.removeItem('travelhalu_recent_origins');
+      localStorage.removeItem('travelhalu_recent_dests');
       localStorage.removeItem('travelhalu_welcomed');
     } catch {
       // ignore
     }
   };
 
-  const activeThemeSwatch = THEME_OPTIONS.find((t) => t.id === theme)?.swatch ?? '#0CA6BA';
+  const activeThemeSwatch = THEME_OPTIONS.find((t) => t.id === theme)?.swatch ?? '#0194F3';
   const savedIds = savedItems.map((s) => s.id);
   const totalOrdersCount = bookings.length + contracts.length;
 
@@ -500,6 +501,7 @@ export default function App() {
           }}
           onCompleteTravelPayment={handleCompleteTravelPayment}
           onCompleteJasaPayment={handleCompleteJasaPayment}
+          onGoToAkun={() => handleSelectTab('akun')}
         />
       );
     }
@@ -527,6 +529,7 @@ export default function App() {
           }}
           onCompleteTravelPayment={handleCompleteTravelPayment}
           onCompleteJasaPayment={handleCompleteJasaPayment}
+          onGoToAkun={() => handleSelectTab('akun')}
         />
       );
     }

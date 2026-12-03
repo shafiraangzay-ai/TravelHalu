@@ -1,36 +1,74 @@
 import React, { useMemo, useState } from 'react';
-import { Anchor, Armchair, CheckCircle2, Lock, Plane, Sparkles, TrainFront, X } from 'lucide-react';
-import { getSeatLayoutForMode } from '../data/travelData';
+import {
+  Anchor,
+  Armchair,
+  CheckCircle2,
+  Lock,
+  Plane,
+  Sparkles,
+  TrainFront,
+  Wand2,
+  X,
+} from 'lucide-react';
+import {
+  formatSeatSummary,
+  getSeatLayoutForMode,
+  parseSeatIds,
+} from '../data/travelData';
 import { SeatMapMode } from '../types';
 
 interface SeatMapModalProps {
   isOpen: boolean;
   initialMode?: SeatMapMode;
   initialSeat?: string;
+  passengerCount?: number;
   confirmButtonLabel?: string;
   onConfirmSeat: (seatCode: string, mode: SeatMapMode) => void;
   onClose: () => void;
+}
+
+function normalizeInitialSeats(
+  mode: SeatMapMode,
+  passengerCount: number,
+  initialSeat?: string
+): string[] {
+  const count = Math.max(1, Math.min(500, Math.floor(passengerCount || 1)));
+  const layout = getSeatLayoutForMode(mode, count);
+  const availableIds = layout.seats.filter((s) => !s.occupied).map((s) => s.id);
+  const parsed = parseSeatIds(initialSeat).filter((id) => availableIds.includes(id));
+
+  if (count === 1) {
+    return [parsed[0] ?? availableIds[0] ?? '1A'];
+  }
+
+  const picked = parsed.slice(0, count);
+  if (picked.length > 0) return picked;
+  return availableIds.slice(0, count);
 }
 
 export const SeatMapModal: React.FC<SeatMapModalProps> = ({
   isOpen,
   initialMode = 'pesawat',
   initialSeat = '1A',
+  passengerCount = 1,
   confirmButtonLabel,
   onConfirmSeat,
   onClose,
 }) => {
+  const safePassengerCount = Math.max(1, Math.min(500, Math.floor(passengerCount || 1)));
   const [mode, setMode] = useState<SeatMapMode>(initialMode);
-  const [selectedSeat, setSelectedSeat] = useState<string>(initialSeat);
+  const [selectedSeats, setSelectedSeats] = useState<string[]>(() =>
+    normalizeInitialSeats(initialMode, safePassengerCount, initialSeat)
+  );
 
-  const layout = useMemo(() => getSeatLayoutForMode(mode), [mode]);
+  const layout = useMemo(
+    () => getSeatLayoutForMode(mode, safePassengerCount),
+    [mode, safePassengerCount]
+  );
 
-  const activeSeatDetail = useMemo(
-    () =>
-      layout.seats.find((s) => s.id === selectedSeat && !s.occupied) ??
-      layout.seats.find((s) => !s.occupied) ??
-      layout.seats[0],
-    [layout.seats, selectedSeat]
+  const availableIds = useMemo(
+    () => layout.seats.filter((s) => !s.occupied).map((s) => s.id),
+    [layout.seats]
   );
 
   const rows = useMemo(() => {
@@ -44,7 +82,70 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
 
   if (!isOpen) return null;
 
-  const finalSeatCode = activeSeatDetail ? `${activeSeatDetail.id} (${activeSeatDetail.positionLabel})` : selectedSeat;
+  const handleToggleSeat = (seatId: string) => {
+    if (safePassengerCount === 1) {
+      setSelectedSeats([seatId]);
+      return;
+    }
+
+    setSelectedSeats((prev) => {
+      if (prev.includes(seatId)) {
+        // Keep at least 1 seat or allow unpicking down to 1 so user can replace cleanly
+        if (prev.length === 1) return prev;
+        return prev.filter((id) => id !== seatId);
+      }
+      if (prev.length < safePassengerCount) {
+        return [...prev, seatId];
+      }
+      // Replace oldest chosen seat when already at quota
+      return [...prev.slice(1), seatId];
+    });
+  };
+
+  const handleAutoFill = () => {
+    const next = [...selectedSeats];
+    for (const id of availableIds) {
+      if (next.length >= safePassengerCount) break;
+      if (!next.includes(id)) next.push(id);
+    }
+    setSelectedSeats(next.slice(0, safePassengerCount));
+  };
+
+  const handleConfirm = () => {
+    let finalList = [...selectedSeats];
+    if (finalList.length < safePassengerCount) {
+      for (const id of availableIds) {
+        if (finalList.length >= safePassengerCount) break;
+        if (!finalList.includes(id)) finalList.push(id);
+      }
+    }
+    finalList = finalList.slice(0, safePassengerCount);
+
+    // Sort naturally by seat row then col so ticket reads cleanly e.g. 1A, 1B, 2A
+    const orderMap = new Map(layout.seats.map((s, idx) => [s.id, idx]));
+    finalList.sort((a, b) => (orderMap.get(a) ?? 0) - (orderMap.get(b) ?? 0));
+
+    const formatted = formatSeatSummary(finalList, layout.seats);
+    onConfirmSeat(formatted, mode);
+  };
+
+  const activeSingleSeatDetail =
+    selectedSeats.length === 1
+      ? layout.seats.find((s) => s.id === selectedSeats[0])
+      : null;
+
+  const orderedSelected = [...selectedSeats].sort((a, b) => {
+    const idxA = layout.seats.findIndex((s) => s.id === a);
+    const idxB = layout.seats.findIndex((s) => s.id === b);
+    return idxA - idxB;
+  });
+
+  const displaySeatsText =
+    orderedSelected.length <= 16
+      ? orderedSelected.join(', ')
+      : `${orderedSelected.slice(0, 12).join(', ')} (+${orderedSelected.length - 12} lainnya)`;
+
+  const remainingNeeded = Math.max(0, safePassengerCount - selectedSeats.length);
 
   return (
     <div
@@ -61,10 +162,14 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
               <Armchair className="w-5 h-5 text-amber-300 shrink-0" />
               <div className="min-w-0">
                 <h2 className="text-base sm:text-lg font-extrabold truncate">
-                  Pesan Seat Interaktif (Denah Kabin)
+                  {safePassengerCount > 1
+                    ? `Pilih ${safePassengerCount} Kursi Penumpang`
+                    : 'Pesan Seat Interaktif (Denah Kabin)'}
                 </h2>
                 <p className="text-xs text-white/85 truncate">
-                  Pilih kursi favorit dekat jendela atau baris depan VVIP sesuka hati
+                  {safePassengerCount > 1
+                    ? `Ketuk hingga ${safePassengerCount} kursi di denah kabin (${selectedSeats.length}/${safePassengerCount} terpilih)`
+                    : 'Pilih kursi favorit dekat jendela atau baris depan VVIP sesuka hati'}
                 </p>
               </div>
             </div>
@@ -94,9 +199,11 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
                   type="button"
                   onClick={() => {
                     setMode(tab.id);
-                    const nextLayout = getSeatLayoutForMode(tab.id);
-                    const firstFree = nextLayout.seats.find((s) => !s.occupied);
-                    if (firstFree) setSelectedSeat(firstFree.id);
+                    const nextLayout = getSeatLayoutForMode(tab.id, safePassengerCount);
+                    const freeIds = nextLayout.seats
+                      .filter((s) => !s.occupied)
+                      .map((s) => s.id);
+                    setSelectedSeats(freeIds.slice(0, safePassengerCount));
                   }}
                   className={`flex-1 py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
                     active ? 'bg-white text-slate-900 shadow-sm' : 'text-white/90 hover:bg-white/10'
@@ -117,26 +224,56 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
               <div className="text-sm font-extrabold text-slate-900">{layout.title}</div>
               <div className="text-xs text-slate-500">{layout.subtitle}</div>
             </div>
+            {safePassengerCount > 1 && (
+              <div className="flex items-center gap-2">
+                {remainingNeeded > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleAutoFill}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--th-primary-soft)] text-[var(--th-primary)] text-xs font-extrabold hover:opacity-90 cursor-pointer"
+                  >
+                    <Wand2 className="w-3.5 h-3.5" />
+                    <span>Pilih Otomatis ({safePassengerCount} Kursi)</span>
+                  </button>
+                )}
+                {selectedSeats.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSeats([orderedSelected[0]])}
+                    className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+                  >
+                    Ulangi
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Status Legend */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl px-4 py-2.5">
-            <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-md border border-slate-300 bg-white inline-block" />
-              <span>Tersedia</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl px-4 py-2.5">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-md border border-slate-300 bg-white inline-block" />
+                <span>Tersedia</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-md bg-[var(--th-primary)] inline-flex items-center justify-center text-white">
+                  <CheckCircle2 className="w-3 h-3" />
+                </span>
+                <span>Dipilih Anda</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-md bg-slate-200 text-slate-500 inline-flex items-center justify-center">
+                  <Lock className="w-3 h-3" />
+                </span>
+                <span>Sudah Terisi</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-md bg-[var(--th-primary)] inline-flex items-center justify-center text-white">
-                <CheckCircle2 className="w-3 h-3" />
+            {safePassengerCount > 1 && (
+              <span className="font-mono-tabular font-extrabold text-[var(--th-primary)]">
+                {selectedSeats.length}/{safePassengerCount} Kursi
               </span>
-              <span>Dipilih Anda</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-md bg-slate-200 text-slate-500 inline-flex items-center justify-center">
-                <Lock className="w-3 h-3" />
-              </span>
-              <span>Sudah Terisi</span>
-            </div>
+            )}
           </div>
 
           {/* Cabin Hull Grid */}
@@ -159,13 +296,13 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
               {rows.map((r) => (
                 <div key={r.rowNum} className="grid grid-cols-5 gap-2 items-center">
                   {r.left.map((seat) => {
-                    const isSelected = activeSeatDetail?.id === seat.id;
+                    const isSelected = selectedSeats.includes(seat.id);
                     return (
                       <button
                         key={seat.id}
                         type="button"
                         disabled={seat.occupied}
-                        onClick={() => setSelectedSeat(seat.id)}
+                        onClick={() => handleToggleSeat(seat.id)}
                         className={`min-h-[46px] rounded-xl font-mono-tabular text-xs font-extrabold flex flex-col items-center justify-center border transition-all ${
                           seat.occupied
                             ? 'bg-slate-200 border-slate-200 text-slate-400 cursor-not-allowed'
@@ -189,13 +326,13 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
                   </div>
 
                   {r.right.map((seat) => {
-                    const isSelected = activeSeatDetail?.id === seat.id;
+                    const isSelected = selectedSeats.includes(seat.id);
                     return (
                       <button
                         key={seat.id}
                         type="button"
                         disabled={seat.occupied}
-                        onClick={() => setSelectedSeat(seat.id)}
+                        onClick={() => handleToggleSeat(seat.id)}
                         className={`min-h-[46px] rounded-xl font-mono-tabular text-xs font-extrabold flex flex-col items-center justify-center border transition-all ${
                           seat.occupied
                             ? 'bg-slate-200 border-slate-200 text-slate-400 cursor-not-allowed'
@@ -219,17 +356,27 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
           </div>
 
           {/* Selected Seat Detail Box */}
-          {activeSeatDetail && (
-            <div className="bg-[var(--th-primary-soft)]/70 border border-[var(--th-primary)]/30 rounded-2xl p-4 space-y-1">
-              <div className="flex items-center justify-between gap-2">
-                <div className="text-sm font-extrabold text-slate-900">
-                  Kursi Dipilih: <span className="font-mono-tabular text-[var(--th-primary)]">{activeSeatDetail.id}</span> · {activeSeatDetail.positionLabel}
-                </div>
-                <span className="text-xs font-extrabold text-emerald-700">Gratis Pilih Kursi</span>
+          <div className="bg-[var(--th-primary-soft)]/70 border border-[var(--th-primary)]/30 rounded-2xl p-4 space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm font-extrabold text-slate-900">
+                {safePassengerCount > 1
+                  ? `Kursi Dipilih (${orderedSelected.length}/${safePassengerCount}): `
+                  : 'Kursi Dipilih: '}
+                <span className="font-mono-tabular text-[var(--th-primary)]">
+                  {displaySeatsText}
+                </span>
+                {activeSingleSeatDetail ? ` · ${activeSingleSeatDetail.positionLabel}` : ''}
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed">{activeSeatDetail.cabinNote}</p>
+              <span className="text-xs font-extrabold text-emerald-700">Gratis Pilih Kursi</span>
             </div>
-          )}
+            <p className="text-xs text-slate-700 leading-relaxed">
+              {activeSingleSeatDetail
+                ? activeSingleSeatDetail.cabinNote
+                : remainingNeeded > 0
+                  ? `Ketuk ${remainingNeeded} kursi lagi atau klik Konfirmasi untuk otomatis melengkapi sisa kursi yang tersedia.`
+                  : `Semua ${safePassengerCount} kursi penumpang sudah terpilih rapi di kabin.`}
+            </p>
+          </div>
         </div>
 
         {/* Sticky Footer CTA */}
@@ -243,12 +390,16 @@ export const SeatMapModal: React.FC<SeatMapModalProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => onConfirmSeat(finalSeatCode, mode)}
+            onClick={handleConfirm}
             className="flex-1 min-h-[46px] px-5 rounded-xl th-btn-cta text-xs sm:text-sm font-extrabold cursor-pointer"
           >
             {confirmButtonLabel
-              ? `${confirmButtonLabel} (${activeSeatDetail?.id ?? selectedSeat})`
-              : `Kunci Kursi ${activeSeatDetail?.id ?? selectedSeat} & Cari Tiket`}
+              ? `${confirmButtonLabel} (${safePassengerCount > 1 ? `${safePassengerCount} Kursi` : orderedSelected[0]})`
+              : safePassengerCount > 1
+                ? remainingNeeded > 0
+                  ? `Lengkapi & Kunci ${safePassengerCount} Kursi`
+                  : `Kunci ${safePassengerCount} Kursi & Cari Tiket`
+                : `Kunci Kursi ${orderedSelected[0]} & Cari Tiket`}
           </button>
         </div>
       </div>

@@ -29,6 +29,7 @@ import {
   getAgentBriefing,
   getDestinationPool,
   getOriginPool,
+  resolveSeatsForPassengers,
 } from '../data/travelData';
 import {
   BookingDetailItem,
@@ -62,6 +63,7 @@ interface CheckoutPaymentViewProps {
   onProceedToPayment: () => void;
   onCompleteTravelPayment: (ticket: BookingTicket, deductedTriliun: number) => void;
   onCompleteJasaPayment: (contract: ServiceContract, deductedTriliun: number) => void;
+  onGoToAkun?: () => void;
 }
 
 export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
@@ -76,6 +78,7 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
   onProceedToPayment,
   onCompleteTravelPayment,
   onCompleteJasaPayment,
+  onGoToAkun,
 }) => {
   const [clientName, setClientName] = useState(defaultClientName);
   const email = LOCKED_CUSTOMER_EMAIL;
@@ -176,9 +179,22 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
       activeTravelCategory === 'jet' ||
       activeTravelCategory === 'yacht');
 
+  const activeSeatMode: SeatMapMode =
+    activeTravelCategory === 'kereta'
+      ? 'kereta'
+      : activeTravelCategory === 'jet'
+        ? 'jet'
+        : activeTravelCategory === 'yacht'
+          ? 'yacht'
+          : 'pesawat';
+
   const [seatModalOpen, setSeatModalOpen] = useState(false);
-  const [chosenSeat, setChosenSeat] = useState<string>(
-    () => searchParams.preferredSeat || '1A (Jendela Kiri)'
+  const [chosenSeat, setChosenSeat] = useState<string>(() =>
+    resolveSeatsForPassengers(
+      activeSeatMode,
+      searchParams.passengers,
+      searchParams.preferredSeat
+    )
   );
 
   const addonsCostMiliar = availableAddons
@@ -199,6 +215,8 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
 
   const selectedMethod =
     PAYMENT_METHODS.find((m) => m.id === selectedPayId) ?? PAYMENT_METHODS[0];
+  const isHaluPayInsufficient =
+    selectedMethod.id === 'halupay' && balanceTriliun < totalInTriliun;
 
   const agentBriefing = getAgentBriefing({
     category: mode === 'jasa' ? 'jasa' : (listing?.category ?? 'pesawat'),
@@ -380,6 +398,7 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
   };
 
   const handlePayClick = () => {
+    if (isHaluPayInsufficient) return;
     if (
       selectedMethod.group === 'qris' ||
       selectedMethod.group === 'bank' ||
@@ -931,8 +950,8 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
                             <option value={chosenYachtRoute}>
                               {chosenYachtRoute} (Sesuai Pilihan)
                             </option>
-                            <option value="Dermaga Marina Baywatch Ancol VIP → Dermaga Teluk Padar VIP">
-                              Dermaga Marina Baywatch Ancol VIP → Dermaga Teluk Padar VIP
+                            <option value="Dermaga Marina Ancol → Dermaga Teluk Padar VIP">
+                              Dermaga Marina Ancol → Dermaga Teluk Padar VIP
                             </option>
                             <option value="Pelabuhan Benoa Royal Yacht Pier → Port Hercule Superyacht Pier">
                               Pelabuhan Benoa Royal Yacht Pier → Port Hercule Superyacht Pier
@@ -1117,7 +1136,9 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
                           : 'Pilihan Kursi Kabin'}
                       </div>
                       <p className="text-xs text-slate-600 mt-0.5">
-                        Kursi terkunci:{' '}
+                        {searchParams.passengers > 1
+                          ? `Kursi terpilih (${searchParams.passengers} penumpang): `
+                          : 'Kursi terkunci: '}
                         <span className="font-mono-tabular font-extrabold text-[var(--th-primary)]">
                           {chosenSeat}
                         </span>
@@ -1262,10 +1283,35 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
                   <span>Simulasi Pembayaran Virtual — Rp 0 (Hanya Hiburan)</span>
                 </div>
 
+                {isHaluPayInsufficient && (
+                  <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 space-y-2 text-xs text-rose-900">
+                    <div className="font-extrabold">
+                      Saldo HaluPay tidak cukup ({formatTriliunBalance(balanceTriliun)}).
+                    </div>
+                    <p className="text-rose-800">
+                      Silakan isi saldo terlebih dahulu lewat Bank-Bankan di menu Akun, atau pilih metode pembayaran lain di atas.
+                    </p>
+                    {onGoToAkun && (
+                      <button
+                        type="button"
+                        onClick={onGoToAkun}
+                        className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer"
+                      >
+                        Isi Saldo di Bank-Bankan →
+                      </button>
+                    )}
+                  </div>
+                )}
+
                 <button
                   type="button"
+                  disabled={isHaluPayInsufficient}
                   onClick={handlePayClick}
-                  className="w-full min-h-[52px] rounded-xl th-btn-cta font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-transform active:scale-[0.99] cursor-pointer"
+                  className={`w-full min-h-[52px] rounded-xl font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-transform ${
+                    isHaluPayInsufficient
+                      ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                      : 'th-btn-cta active:scale-[0.99] cursor-pointer'
+                  }`}
                 >
                   <Lock className="w-4 h-4" />
                   <span>{selectedMethod.ctaLabel}</span>
@@ -1380,18 +1426,11 @@ export const CheckoutPaymentView: React.FC<CheckoutPaymentViewProps> = ({
       />
 
       <SeatMapModal
-        key={`checkout-seat-${seatModalOpen}-${activeTravelCategory}`}
+        key={`checkout-seat-${seatModalOpen}-${activeTravelCategory}-${searchParams.passengers}`}
         isOpen={seatModalOpen}
-        initialMode={
-          (activeTravelCategory === 'kereta'
-            ? 'kereta'
-            : activeTravelCategory === 'jet'
-              ? 'jet'
-              : activeTravelCategory === 'yacht'
-                ? 'yacht'
-                : 'pesawat') as SeatMapMode
-        }
-        initialSeat={chosenSeat.split(' ')[0]}
+        initialMode={activeSeatMode}
+        initialSeat={chosenSeat}
+        passengerCount={searchParams.passengers}
         confirmButtonLabel="Gunakan Kursi"
         onConfirmSeat={(seatCode) => {
           setChosenSeat(seatCode);

@@ -17,11 +17,11 @@ export const LOCKED_CUSTOMER_ADDRESS = 'Jln. ImajinasiKu No. 67';
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
-    id: 'diamond-minecraft',
-    name: 'Diamond Minecraft',
-    swatch: '#0CA6BA',
-    accentSwatch: '#22D3EE',
-    desc: 'Cyan berkilau ala blok Diamond Minecraft',
+    id: 'biru-traveloka',
+    name: 'Biru Traveloka',
+    swatch: '#0194F3',
+    accentSwatch: '#FF5E1F',
+    desc: 'Biru cerah ikonik Traveloka & aksen oranye',
   },
   {
     id: 'emerald-sultan',
@@ -135,7 +135,7 @@ export const PAYMENT_METHODS: PaymentMethodOption[] = [
     shortName: 'Saldo HaluPay',
     subtitle: 'Menggunakan saldo triliunan di akun Orang Kaya Anda',
     ctaLabel: 'Bayar Pakai Saldo HaluPay',
-    badgeColor: '#0CA6BA',
+    badgeColor: '#0194F3',
   },
   {
     id: 'blackcard',
@@ -153,7 +153,7 @@ export const ORIGIN_CITIES: CityOption[] = [
     code: 'CGK',
     name: 'Jakarta',
     country: 'Indonesia',
-    airport: 'Bandara Internasional Prabowo-Gibran',
+    airport: 'Bandara Internasional Soekarno-Hatta',
     terminalDepart: 'Terminal 3 Eksekutif',
     terminalArrive: 'Terminal 3 Kedatangan',
     region: 'indonesia',
@@ -164,7 +164,7 @@ export const ORIGIN_CITIES: CityOption[] = [
     code: 'SUB',
     name: 'Surabaya',
     country: 'Indonesia',
-    airport: 'Bandara Internasional Juanda-Canda',
+    airport: 'Bandara Internasional Juanda',
     terminalDepart: 'Terminal 2 Internasional',
     terminalArrive: 'Terminal 2 Kedatangan',
     region: 'indonesia',
@@ -175,7 +175,7 @@ export const ORIGIN_CITIES: CityOption[] = [
     code: 'DPS',
     name: 'Bali / Denpasar',
     country: 'Indonesia',
-    airport: 'Bandara Internasional I Gusti Ngurah Gaya',
+    airport: 'Bandara Internasional I Gusti Ngurah Rai',
     terminalDepart: 'Terminal Internasional VIP',
     terminalArrive: 'Terminal Kedatangan VIP',
     region: 'indonesia',
@@ -186,7 +186,7 @@ export const ORIGIN_CITIES: CityOption[] = [
     code: 'BDO',
     name: 'Bandung',
     country: 'Indonesia',
-    airport: 'Bandara Husein Sastranegara-Ngopi',
+    airport: 'Bandara Husein Sastranegara',
     terminalDepart: 'Terminal Charter 1',
     terminalArrive: 'Terminal Kedatangan',
     region: 'indonesia',
@@ -196,7 +196,7 @@ export const ORIGIN_CITIES: CityOption[] = [
     code: 'KNO',
     name: 'Medan',
     country: 'Indonesia',
-    airport: 'Bandara Internasional Kuala-Nemu',
+    airport: 'Bandara Internasional Kualanamu',
     terminalDepart: 'Terminal Utama Wing A',
     terminalArrive: 'Terminal Kedatangan',
     region: 'indonesia',
@@ -206,7 +206,7 @@ export const ORIGIN_CITIES: CityOption[] = [
     code: 'YIA',
     name: 'Yogyakarta',
     country: 'Indonesia',
-    airport: 'Bandara Internasional Yogyakaya',
+    airport: 'Bandara Internasional Yogyakarta',
     terminalDepart: 'Terminal Eksekutif',
     terminalArrive: 'Terminal Kedatangan',
     region: 'indonesia',
@@ -216,7 +216,7 @@ export const ORIGIN_CITIES: CityOption[] = [
     code: 'UPG',
     name: 'Makassar',
     country: 'Indonesia',
-    airport: 'Bandara Internasional Sultan Hasan-Tajir',
+    airport: 'Bandara Internasional Sultan Hasanuddin',
     terminalDepart: 'Terminal Utama',
     terminalArrive: 'Terminal Kedatangan',
     region: 'indonesia',
@@ -229,7 +229,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'CDG',
     name: 'Paris (Champ-de-Mars)',
     country: 'Prancis',
-    airport: 'Paris Charles de Gaya Airport',
+    airport: 'Paris Charles de Gaulle Airport',
     terminalDepart: 'Terminal 2E',
     terminalArrive: 'Terminal 2E (Premier Gate)',
     region: 'internasional',
@@ -240,7 +240,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'ZRH',
     name: 'Zermatt / Swiss Alps',
     country: 'Swiss',
-    airport: 'Zurich Salju Airport',
+    airport: 'Zurich Airport',
     terminalDepart: 'Terminal E',
     terminalArrive: 'Terminal E + Alpine Transfer',
     region: 'internasional',
@@ -251,7 +251,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'MCM',
     name: 'Monte Carlo',
     country: 'Monako',
-    airport: 'Nice Côte d’Sultan Airport',
+    airport: 'Nice Côte d’Azur Airport',
     terminalDepart: 'Terminal 2',
     terminalArrive: 'Monte Carlo Heliport Pier',
     region: 'internasional',
@@ -261,7 +261,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'MLE',
     name: 'Maladewa (Private Atoll)',
     country: 'Maladewa',
-    airport: 'Velana Laguna International Airport',
+    airport: 'Velana International Airport',
     terminalDepart: 'Seaplane Terminal',
     terminalArrive: 'Private Atoll Jetty',
     region: 'internasional',
@@ -272,7 +272,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'HND',
     name: 'Tokyo (Ginza & Shibuya)',
     country: 'Jepang',
-    airport: 'Tokyo Haneda-Halu Airport',
+    airport: 'Tokyo Haneda Airport',
     terminalDepart: 'Terminal 3',
     terminalArrive: 'Terminal 3 (Premier Lane)',
     region: 'internasional',
@@ -283,7 +283,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'KIX',
     name: 'Kyoto (Arashiyama)',
     country: 'Jepang',
-    airport: 'Kansai Santai International Airport',
+    airport: 'Kansai International Airport',
     terminalDepart: 'Terminal 1',
     terminalArrive: 'Terminal 1 VIP Lane',
     region: 'internasional',
@@ -293,7 +293,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'ICN',
     name: 'Seoul (Gangnam)',
     country: 'Korea Selatan',
-    airport: 'Incheon Oppa International Airport',
+    airport: 'Incheon International Airport',
     terminalDepart: 'Terminal 2',
     terminalArrive: 'Terminal 2 Concourse',
     region: 'internasional',
@@ -304,7 +304,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'SIN',
     name: 'Singapura (Marina Bay)',
     country: 'Singapura',
-    airport: 'Singapore Canggih Airport',
+    airport: 'Singapore Changi Airport',
     terminalDepart: 'Terminal 3',
     terminalArrive: 'Terminal 3 JetQuay VIP',
     region: 'internasional',
@@ -314,7 +314,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'DXB',
     name: 'Dubai (Palm Jumeirah)',
     country: 'Uni Emirat Arab',
-    airport: 'Dubai Sultan International Airport',
+    airport: 'Dubai International Airport',
     terminalDepart: 'Terminal 3',
     terminalArrive: 'Terminal 3 (Concourse A)',
     region: 'internasional',
@@ -324,7 +324,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'JED',
     name: 'Makkah / Jeddah',
     country: 'Arab Saudi',
-    airport: 'King Abdulaziz Eksekutif International Airport',
+    airport: 'King Abdulaziz International Airport',
     terminalDepart: 'Terminal 1',
     terminalArrive: 'Terminal 1 Eksekutif',
     region: 'internasional',
@@ -334,7 +334,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'MXP',
     name: 'Danau Como & Milan',
     country: 'Italia',
-    airport: 'Milan Malpensa-Mahal Airport',
+    airport: 'Milan Malpensa Airport',
     terminalDepart: 'Terminal 1',
     terminalArrive: 'Terminal 1 Private Lounge',
     region: 'internasional',
@@ -344,7 +344,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'JTR',
     name: 'Santorini (Oia Caldera)',
     country: 'Yunani',
-    airport: 'Santorini Santai International Airport',
+    airport: 'Santorini International Airport',
     terminalDepart: 'Terminal Utama',
     terminalArrive: 'Caldera VIP Arrival',
     region: 'internasional',
@@ -354,7 +354,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'LHR',
     name: 'London (Mayfair)',
     country: 'Inggris',
-    airport: 'London Heathrow-Ngeteh Airport',
+    airport: 'London Heathrow Airport',
     terminalDepart: 'Terminal 5',
     terminalArrive: 'Terminal 5 (Windsor Suite)',
     region: 'internasional',
@@ -364,7 +364,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'IST',
     name: 'Istanbul (Bosphorus)',
     country: 'Turki',
-    airport: 'Istanbul Istana Airport',
+    airport: 'Istanbul Airport',
     terminalDepart: 'Terminal Internasional',
     terminalArrive: 'CIP Lounge Arrival',
     region: 'internasional',
@@ -374,7 +374,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'JFK',
     name: 'New York (Manhattan)',
     country: 'Amerika Serikat',
-    airport: 'John F. Kaya-Raya International Airport',
+    airport: 'John F. Kennedy International Airport',
     terminalDepart: 'Terminal 4',
     terminalArrive: 'Terminal 4 VIP Customs',
     region: 'internasional',
@@ -385,7 +385,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'BOB',
     name: 'Bora-Bora Lagoon',
     country: 'Polinesia Prancis',
-    airport: 'Motu Mute-Sultan Airport',
+    airport: 'Motu Mute Airport',
     terminalDepart: 'Lagoon Terminal',
     terminalArrive: 'Overwater Boat Dock',
     region: 'internasional',
@@ -395,7 +395,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'SYD',
     name: 'Sydney (Harbourfront)',
     country: 'Australia',
-    airport: 'Sydney Kingsford-Sultan Airport',
+    airport: 'Sydney Kingsford Smith Airport',
     terminalDepart: 'Terminal 1',
     terminalArrive: 'Terminal 1 Premier',
     region: 'internasional',
@@ -405,7 +405,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'DPS',
     name: 'Uluwatu Cliffside, Bali',
     country: 'Indonesia',
-    airport: 'Bandara Internasional I Gusti Ngurah Gaya',
+    airport: 'Bandara Internasional I Gusti Ngurah Rai',
     terminalDepart: 'Terminal Domestik',
     terminalArrive: 'Terminal Domestik VIP',
     region: 'indonesia',
@@ -416,7 +416,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'LBJ',
     name: 'Labuan Bajo (Pulau Komodo)',
     country: 'Indonesia',
-    airport: 'Bandara Internasional Komodo-VIP',
+    airport: 'Bandara Internasional Komodo',
     terminalDepart: 'Terminal Utama',
     terminalArrive: 'Marina Yacht Pier',
     region: 'indonesia',
@@ -427,7 +427,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'SOQ',
     name: 'Raja Ampat (Misool & Wayag)',
     country: 'Indonesia',
-    airport: 'Bandara Domine Eduard OTW',
+    airport: 'Bandara Domine Eduard Osok',
     terminalDepart: 'Terminal Utama',
     terminalArrive: 'Dermaga Speedboat Pribadi',
     region: 'indonesia',
@@ -438,7 +438,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'TMC',
     name: 'Sumba (Nihi Cliffside)',
     country: 'Indonesia',
-    airport: 'Bandara Tambolaka-Santai',
+    airport: 'Bandara Tambolaka',
     terminalDepart: 'Terminal Utama',
     terminalArrive: 'Safari Resort Transfer',
     region: 'indonesia',
@@ -448,7 +448,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'MDC',
     name: 'Likupang & Bunaken, Manado',
     country: 'Indonesia',
-    airport: 'Bandara Internasional Sam Ratu-Tajir',
+    airport: 'Bandara Internasional Sam Ratulangi',
     terminalDepart: 'Terminal Utama',
     terminalArrive: 'Jetty Bahari VIP',
     region: 'indonesia',
@@ -458,7 +458,7 @@ export const DESTINATION_CITIES: CityOption[] = [
     code: 'MLG',
     name: 'Bromo & Batu Highlands',
     country: 'Indonesia',
-    airport: 'Bandara Abdul Rachman Santai',
+    airport: 'Bandara Abdul Rachman Saleh',
     terminalDepart: 'Terminal Utama',
     terminalArrive: 'Limo & Jeep VVIP Pickup',
     region: 'indonesia',
@@ -469,10 +469,10 @@ export const DESTINATION_CITIES: CityOption[] = [
 export const TRAIN_ORIGIN_STATIONS: CityOption[] = [
   {
     code: 'GMR',
-    name: 'Jakarta (Stasiun Gambir VVIP)',
+    name: 'Jakarta (Stasiun Gambir)',
     country: 'Indonesia',
-    airport: 'Stasiun Gambir Jalur Sultan · Peron Karpet Merah',
-    terminalDepart: 'Peron 1 VVIP Gambir',
+    airport: 'Stasiun Gambir · Peron Eksekutif',
+    terminalDepart: 'Peron 1 Eksekutif Gambir',
     terminalArrive: 'Peron Kedatangan Gambir',
     region: 'indonesia',
     tagline: 'Ruang tunggu khusus teh melati & kursi pijat sebelum kereta meluncur',
@@ -480,10 +480,10 @@ export const TRAIN_ORIGIN_STATIONS: CityOption[] = [
   },
   {
     code: 'HLM',
-    name: 'Jakarta Timur (Halim Wushhh)',
+    name: 'Jakarta Timur (Stasiun Halim)',
     country: 'Indonesia',
-    airport: 'Stasiun Kereta Cepat Halim Parodi',
-    terminalDepart: 'Peron Kilat 350 km/j',
+    airport: 'Stasiun Kereta Cepat Halim',
+    terminalDepart: 'Peron Kereta Cepat Halim',
     terminalArrive: 'Peron Kedatangan Halim',
     region: 'indonesia',
     tagline: 'Langsung melesat 350 km/jam tanpa kena macet tol Cikampek',
@@ -491,9 +491,9 @@ export const TRAIN_ORIGIN_STATIONS: CityOption[] = [
   },
   {
     code: 'BDG',
-    name: 'Bandung (Stasiun Hall Utama)',
+    name: 'Bandung (Stasiun Bandung)',
     country: 'Indonesia',
-    airport: 'Stasiun Bandung Parahyangan Lounge',
+    airport: 'Stasiun Bandung · Pintu Selatan',
     terminalDepart: 'Peron Selatan VIP',
     terminalArrive: 'Peron Kedatangan Bandung',
     region: 'indonesia',
@@ -501,20 +501,20 @@ export const TRAIN_ORIGIN_STATIONS: CityOption[] = [
   },
   {
     code: 'YK',
-    name: 'Yogyakarta (Tugu Keraton)',
+    name: 'Yogyakarta (Stasiun Tugu)',
     country: 'Indonesia',
-    airport: 'Stasiun Tugu Keraton Eksekutif',
-    terminalDepart: 'Peron 2 Keraton',
+    airport: 'Stasiun Tugu Yogyakarta',
+    terminalDepart: 'Peron 2 Tugu',
     terminalArrive: 'Peron Kedatangan Tugu',
     region: 'indonesia',
     tagline: 'Berangkat elegan tepat di jantung kota budaya Yogyakarta',
   },
   {
     code: 'SGU',
-    name: 'Surabaya (Gubeng Suite)',
+    name: 'Surabaya (Stasiun Gubeng)',
     country: 'Indonesia',
-    airport: 'Stasiun Surabaya Gubeng Royal Hall',
-    terminalDepart: 'Peron Utama VIP',
+    airport: 'Stasiun Surabaya Gubeng',
+    terminalDepart: 'Peron Utama Gubeng',
     terminalArrive: 'Peron Kedatangan Gubeng',
     region: 'indonesia',
     tagline: 'Gerbang kereta sleeper mewah lintas Jawa Timur hingga Eropa',
@@ -526,18 +526,18 @@ export const TRAIN_DESTINATION_STATIONS: CityOption[] = [
     code: 'BDG',
     name: 'Bandung (Dago & Lembang)',
     country: 'Indonesia',
-    airport: 'Stasiun Bandung & Padalarang Wushhh',
+    airport: 'Stasiun Bandung & Stasiun Padalarang',
     terminalDepart: 'Peron Eksekutif',
-    terminalArrive: 'Peron Kedatangan VIP Bandung',
+    terminalArrive: 'Peron Kedatangan Bandung',
     region: 'indonesia',
     tagline: 'Tiba dalam 30 menit lalu langsung ngopi cantik di Dago Pakar',
     isPopular: true,
   },
   {
     code: 'YK',
-    name: 'Yogyakarta (Suite Keraton)',
+    name: 'Yogyakarta (Malioboro & Keraton)',
     country: 'Indonesia',
-    airport: 'Stasiun Tugu Keraton VVIP',
+    airport: 'Stasiun Tugu Yogyakarta',
     terminalDepart: 'Peron 1',
     terminalArrive: 'Peron VVIP Tugu Jogja',
     region: 'indonesia',
@@ -546,7 +546,7 @@ export const TRAIN_DESTINATION_STATIONS: CityOption[] = [
   },
   {
     code: 'SGU',
-    name: 'Surabaya (Suite Jawa Express)',
+    name: 'Surabaya (Pusat Kota)',
     country: 'Indonesia',
     airport: 'Stasiun Surabaya Gubeng Baru',
     terminalDepart: 'Peron 2',
@@ -556,21 +556,21 @@ export const TRAIN_DESTINATION_STATIONS: CityOption[] = [
   },
   {
     code: 'SLO',
-    name: 'Solo (Keraton Balapan)',
+    name: 'Solo (Stasiun Solo Balapan)',
     country: 'Indonesia',
-    airport: 'Stasiun Solo Balapan Royal Stop',
+    airport: 'Stasiun Solo Balapan',
     terminalDepart: 'Peron 1',
-    terminalArrive: 'Peron Keraton Solo',
+    terminalArrive: 'Peron Utama Solo Balapan',
     region: 'indonesia',
     tagline: 'Mampir kuliner tengkleng bintang lima dengan pengawalan nyaman',
   },
   {
     code: 'PAR',
-    name: 'Paris (Gare du Halu)',
+    name: 'Paris (Gare du Nord)',
     country: 'Prancis',
-    airport: 'Stasiun Gare du Halu & Eurostar Wing',
-    terminalDepart: 'Track 88',
-    terminalArrive: 'Peron Premier Champs-Élysées',
+    airport: 'Gare du Nord Station, Paris',
+    terminalDepart: 'Track 8',
+    terminalArrive: 'Peron Premier Gare du Nord',
     region: 'internasional',
     tagline: 'Kereta lintas Eropa penuh layanan kaviar & pemandangan pedesaan Prancis',
     isPopular: true,
@@ -579,9 +579,9 @@ export const TRAIN_DESTINATION_STATIONS: CityOption[] = [
     code: 'ZRM',
     name: 'Zermatt (Glacier Alpine)',
     country: 'Swiss',
-    airport: 'Stasiun Zermatt Matterhorn Panoramic',
+    airport: 'Zermatt Bahnhof Station',
     terminalDepart: 'Alpine Track 1',
-    terminalArrive: 'Zermatt Village Chalet Track',
+    terminalArrive: 'Zermatt Village Station',
     region: 'internasional',
     tagline: 'Gerbong kaca 360° menembus jembatan es & salju Pegunungan Alpen',
     isPopular: true,
@@ -590,28 +590,28 @@ export const TRAIN_DESTINATION_STATIONS: CityOption[] = [
     code: 'TYO',
     name: 'Tokyo – Kyoto (Shinkansen)',
     country: 'Jepang',
-    airport: 'Stasiun Tokyo Shinkansen Gran Hall',
+    airport: 'Tokyo Station (Shinkansen Hall)',
     terminalDepart: 'Track 19 Nozomi',
-    terminalArrive: 'Kyoto Bamboo VIP Exit',
+    terminalArrive: 'Kyoto Station VIP Exit',
     region: 'internasional',
     tagline: 'Meluncur 320 km/jam tanpa guncangan sambil makan bento Wagyu A5',
     isPopular: true,
   },
   {
     code: 'LDN',
-    name: 'London (St. Pancras Royal)',
+    name: 'London (St. Pancras)',
     country: 'Inggris',
-    airport: 'Stasiun St. Pancras Euro-Halu International',
-    terminalDepart: 'Platform 9¾ VIP',
-    terminalArrive: 'Windsor Arrival Concierge',
+    airport: 'St. Pancras International Station',
+    terminalDepart: 'Platform 5',
+    terminalArrive: 'St. Pancras Eurostar Arrival',
     region: 'internasional',
     tagline: 'Menembus terowongan bawah laut Eropa dengan teh sore hangat di gerbong',
   },
   {
     code: 'VCE',
-    name: 'Venesia (Orient Kanal)',
+    name: 'Venesia (Santa Lucia)',
     country: 'Italia',
-    airport: 'Stasiun Santa Lucia Grand Canal',
+    airport: 'Stazione di Venezia Santa Lucia',
     terminalDepart: 'Track 1',
     terminalArrive: 'Dermaga Gondola Stasiun',
     region: 'internasional',
@@ -624,7 +624,7 @@ export const YACHT_ORIGIN_DOCKS: CityOption[] = [
     code: 'ANC',
     name: 'Jakarta Utara (Marina Ancol)',
     country: 'Indonesia',
-    airport: 'Dermaga Marina Baywatch Ancol VIP',
+    airport: 'Dermaga Marina Ancol',
     terminalDepart: 'Pier 1 Marina Ancol',
     terminalArrive: 'Dermaga Kedatangan Ancol',
     region: 'indonesia',
@@ -931,7 +931,7 @@ export const HOTEL_PICKUP_CITIES: CityOption[] = [
   },
   {
     code: 'CGK',
-    name: 'Bandara Prabowo-Gibran (CGK)',
+    name: 'Bandara Soekarno-Hatta (CGK)',
     country: 'Indonesia',
     airport: 'Driver Pribadi Siaga di Pintu Kedatangan VVIP',
     terminalDepart: 'Gerbang Jemput VVIP CGK',
@@ -1786,7 +1786,7 @@ function getRouteFlightProfile(_originCode: string, destinationCode: string) {
 
   if (singapore) {
     return [
-      { depart: '08:05', arrive: '10:55', offset: 0, dur: '1j 50mnt', transit: 'Langsung', transitDetail: 'Langsung ke Canggih · Sampai sebelum jam makan siang.', mult: 0.72 },
+      { depart: '08:05', arrive: '10:55', offset: 0, dur: '1j 50mnt', transit: 'Langsung', transitDetail: 'Langsung ke Changi · Sampai sebelum jam makan siang.', mult: 0.72 },
       { depart: '13:30', arrive: '16:20', offset: 0, dur: '1j 50mnt', transit: 'Langsung', transitDetail: 'Langsung · Langsung check-in Marina Bay Sands.', mult: 0.85 },
       { depart: '19:15', arrive: '22:05', offset: 0, dur: '1j 50mnt', transit: 'Langsung', transitDetail: 'Penerbangan malam lihat gemerlap lampu pelabuhan.', mult: 0.78 },
     ];
@@ -1830,7 +1830,7 @@ function getRouteFlightProfile(_originCode: string, destinationCode: string) {
   if (eastAsia) {
     return [
       { depart: '06:40', arrive: '16:05', offset: 0, dur: '7j 25mnt', transit: 'Langsung', transitDetail: 'Langsung · Tiba sore pas waktu makan malam hangat.', mult: 1.05 },
-      { depart: '10:15', arrive: '21:50', offset: 0, dur: '9j 35mnt', transit: '1x Transit (SIN)', transitDetail: 'Transit 1j 30m di Canggih (sempat foto air terjun mal).', mult: 0.96 },
+      { depart: '10:15', arrive: '21:50', offset: 0, dur: '9j 35mnt', transit: '1x Transit (SIN)', transitDetail: 'Transit 1j 30m di Changi (sempat foto air terjun mal).', mult: 0.96 },
       { depart: '23:25', arrive: '08:50', offset: 1, dur: '7j 25mnt', transit: 'Langsung', transitDetail: 'Penerbangan malam tidur pulas, bangun-bangun sudah sampai.', mult: 1.22 },
       { depart: '21:55', arrive: '07:15', offset: 1, dur: '7j 20mnt', transit: 'Langsung', transitDetail: 'Langsung · Sarapan spesial sebelum pesawat mendarat.', mult: 1.38 },
     ];
@@ -1847,7 +1847,7 @@ function getRouteFlightProfile(_originCode: string, destinationCode: string) {
   if (newYork) {
     return [
       { depart: '18:20', arrive: '07:15', offset: 1, dur: '23j 55mnt', transit: '1x Transit (DXB)', transitDetail: 'Transit 2j 15m di Dubai · Bisa mandi air hangat di lounge.', mult: 1.48 },
-      { depart: '22:40', arrive: '11:05', offset: 1, dur: '23j 25mnt', transit: '1x Transit (HND)', transitDetail: 'Transit di Haneda-Halu Tokyo sebelum melintasi Samudra Pasifik.', mult: 1.35 },
+      { depart: '22:40', arrive: '11:05', offset: 1, dur: '23j 25mnt', transit: '1x Transit (HND)', transitDetail: 'Transit di Haneda Tokyo sebelum melintasi Samudra Pasifik.', mult: 1.35 },
       { depart: '00:15', arrive: '13:40', offset: 1, dur: '24j 25mnt', transit: '1x Transit (DOH)', transitDetail: 'Transit di Doha · Menu santapan tanpa batas sepanjang terbang.', mult: 1.25 },
     ];
   }
@@ -2269,7 +2269,7 @@ export function generateSearchResults(
       name: `Oceanco Royal Explorer 110m · ${cityShort}`,
       code: 'LHAU',
       flightNumber: 'LHAU-YCT110',
-      color: '#0CA6BA',
+      color: '#0194F3',
       price: isDomestic ? 820 : 2250,
       dur: 'Pelayaran Ekspedisi Mewah',
       cabin: 'Beach Club Terbuka + Garasi Jet Ski & Kapal Selam',
@@ -2430,7 +2430,10 @@ export function getConciergeCallScript(params: {
   return `Halo selamat siang ${cleanName}, kami dari tim agen TravelHalu mengabarkan bahwa pesawat ${params.providerName} menuju ${params.destinationOrLocation} sudah siap, dan helikopter jemputan di imajinasi Anda sudah parkir di depan Jln. ImajinasiKu No. 67. Mohon siapkan koper karena landasan pacu sudah siap.`;
 }
 
-export function getSeatLayoutForMode(mode: SeatMapMode): {
+export function getSeatLayoutForMode(
+  mode: SeatMapMode,
+  minAvailableNeeded = 16
+): {
   title: string;
   subtitle: string;
   cabinLabel: string;
@@ -2465,10 +2468,12 @@ export function getSeatLayoutForMode(mode: SeatMapMode): {
   };
 
   const cols: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
-  const rows = mode === 'jet' ? [1, 2, 3, 4] : [1, 2, 3, 4, 5];
+  const baseRows = mode === 'jet' ? 4 : 5;
+  const neededRows = Math.ceil((Math.max(1, minAvailableNeeded) + occupiedMap[mode].length) / 4);
+  const totalRows = Math.min(130, Math.max(baseRows, neededRows));
   const seats: SeatItem[] = [];
 
-  for (const row of rows) {
+  for (let row = 1; row <= totalRows; row++) {
     for (const col of cols) {
       const id = `${row}${col}`;
       const isWindow = col === 'A' || col === 'D';
@@ -2499,3 +2504,50 @@ export function getSeatLayoutForMode(mode: SeatMapMode): {
     seats,
   };
 }
+
+export function parseSeatIds(seatText?: string): string[] {
+  if (!seatText) return [];
+  const matches = seatText.toUpperCase().match(/\b\d+[A-D]\b/g);
+  if (!matches) return [];
+  return Array.from(new Set(matches));
+}
+
+export function formatSeatSummary(
+  seatIds: string[],
+  seatsCatalog: SeatItem[]
+): string {
+  if (seatIds.length === 0) return '1A (Jendela Kiri)';
+  if (seatIds.length === 1) {
+    const found = seatsCatalog.find((s) => s.id === seatIds[0]);
+    return found ? `${found.id} (${found.positionLabel})` : seatIds[0];
+  }
+  if (seatIds.length <= 24) {
+    return seatIds.join(', ');
+  }
+  return `${seatIds.slice(0, 16).join(', ')} (+${seatIds.length - 16} kursi lainnya)`;
+}
+
+export function resolveSeatsForPassengers(
+  mode: SeatMapMode,
+  passengers: number,
+  preferredSeatText?: string
+): string {
+  const count = Math.max(1, Math.min(500, Math.floor(passengers || 1)));
+  const layout = getSeatLayoutForMode(mode, count);
+  const availableIds = layout.seats.filter((s) => !s.occupied).map((s) => s.id);
+
+  const requested = parseSeatIds(preferredSeatText).filter((id) =>
+    availableIds.includes(id)
+  );
+
+  const selected: string[] = requested.slice(0, count);
+  for (const id of availableIds) {
+    if (selected.length >= count) break;
+    if (!selected.includes(id)) {
+      selected.push(id);
+    }
+  }
+
+  return formatSeatSummary(selected, layout.seats);
+}
+

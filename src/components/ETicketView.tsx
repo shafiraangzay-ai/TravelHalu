@@ -129,26 +129,26 @@ export const ETicketView: React.FC<ETicketViewProps> = ({
           </div>
 
           <div className="p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <div className="text-[11px] font-bold text-slate-400">
+            <div className="flex items-start justify-between gap-3 sm:gap-4">
+              <div className="min-w-0 max-w-[38%]">
+                <div className="text-[11px] font-bold text-slate-400 leading-snug">
                   {ticket.originTerminal || 'KEBERANGKATAN'}
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold font-mono-tabular text-slate-900">
+                <div className="text-2xl sm:text-4xl font-extrabold font-mono-tabular text-slate-900 mt-0.5">
                   {ticket.originCode}
                 </div>
-                <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">
+                <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 leading-snug">
                   {ticket.originName}
                 </div>
               </div>
 
-              <div className="flex-1 flex flex-col items-center px-2">
-                <span className="text-[11px] font-semibold text-slate-500 mb-1">
+              <div className="flex-1 min-w-[78px] flex flex-col items-center px-1 sm:px-2 pt-3">
+                <span className="text-[11px] font-semibold text-slate-500 mb-1 text-center">
                   {ticket.duration}
                 </span>
-                <div className="w-full flex items-center gap-2">
+                <div className="w-full flex items-center gap-1.5 sm:gap-2">
                   <div className="h-px flex-1 border-t-2 border-dashed border-slate-300" />
-                  <div className="w-9 h-9 rounded-full th-btn-primary flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full th-btn-primary flex items-center justify-center shrink-0">
                     {ticket.category === 'kereta' ? (
                       <TrainFront className="w-4 h-4" />
                     ) : ticket.category === 'yacht' ? (
@@ -163,19 +163,19 @@ export const ETicketView: React.FC<ETicketViewProps> = ({
                   </div>
                   <div className="h-px flex-1 border-t-2 border-dashed border-slate-300" />
                 </div>
-                <span className="text-[11px] font-bold text-[var(--th-primary)] mt-1">
+                <span className="text-[11px] font-bold text-[var(--th-primary)] mt-1 text-center whitespace-nowrap">
                   {ticket.departTime} – {ticket.arriveTime}
                 </span>
               </div>
 
-              <div className="text-right">
-                <div className="text-[11px] font-bold text-slate-400">
+              <div className="text-right min-w-0 max-w-[38%]">
+                <div className="text-[11px] font-bold text-slate-400 leading-snug">
                   {ticket.destinationTerminal || 'TUJUAN'}
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold font-mono-tabular text-slate-900">
+                <div className="text-2xl sm:text-4xl font-extrabold font-mono-tabular text-slate-900 mt-0.5">
                   {ticket.destinationCode}
                 </div>
-                <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 max-w-[140px] sm:max-w-[210px] truncate ml-auto">
+                <div className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 leading-snug">
                   {ticket.destinationName}
                 </div>
               </div>

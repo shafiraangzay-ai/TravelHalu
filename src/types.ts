@@ -1,4 +1,5 @@
 export type ThemeKey =
+  | 'biru-traveloka'
   | 'diamond-minecraft'
   | 'emerald-sultan'
   | 'royal-violet'

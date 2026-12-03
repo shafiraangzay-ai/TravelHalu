@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root,
+[data-theme="biru-traveloka"],
 [data-theme="diamond-minecraft"] {
-  --th-primary: #0ca6ba;
-  --th-primary-dark: #088292;
-  --th-primary-soft: #e0fbfe;
-  --th-header-from: #098596;
-  --th-header-to: #22d3ee;
-  --th-cta: #ea580c;
-  --th-cta-hover: #c9460e;
-  --th-accent-text: #088292;
-  --th-canvas: #f1fbfc;
+  --th-primary: #0194f3;
+  --th-primary-dark: #007ce8;
+  --th-primary-soft: #e6f4fe;
+  --th-header-from: #0072ce;
+  --th-header-to: #1ba0e2;
+  --th-cta: #ff5e1f;
+  --th-cta-hover: #e04b10;
+  --th-accent-text: #007ce8;
+  --th-canvas: #f3f8fc;
   --th-surface: #ffffff;
-  --th-border: #cdeef2;
+  --th-border: #d2e7f7;
   --th-gold: #38bdf8;
 }
 

@@ -671,7 +671,7 @@ export const AkunView: React.FC<AkunViewProps> = ({
 }) => {
   const [topUpOpen, setTopUpOpen] = useState(false);
   const [selectedTopUp, setSelectedTopUp] = useState(500);
-  const [sourceName, setSourceName] = useState('Mesin Cetak Uang Pribadi');
+  const [sourceName, setSourceName] = useState('BCW (Bank Central Wacana)');
   const [topUpSuccess, setTopUpSuccess] = useState(false);
 
   const [confirmAction, setConfirmAction] = useState<ConfirmActionType | null>(null);
@@ -707,14 +707,14 @@ export const AkunView: React.FC<AkunViewProps> = ({
     { title: string; description: string; confirmLabel: string; danger: boolean; run: () => void }
   > = {
     'reset-balance-zero': {
-      title: 'Aktifkan Mode Bangkrut (Rp 0)?',
+      title: 'Kosongkan Saldo Jadi Rp 0?',
       description:
-        'Saldo Virtual HaluPay Anda akan direset menjadi Rp 0. Anda tetap bisa menekan tombol Isi Saldo Simulasi kapan saja untuk kembali kaya raya.',
-      confirmLabel: 'Ya, Reset ke Rp 0',
+        'Saldo Virtual HaluPay Anda akan dikosongkan menjadi Rp 0. Anda bisa mengisi ulang saldo kapan saja lewat transfer Bank-Bankan.',
+      confirmLabel: 'Ya, Kosongkan Saldo',
       danger: false,
       run: () => {
         onResetBalanceZero();
-        showNotice('Saldo Virtual berhasil direset ke Rp 0 (Mode Bangkrut Simulasi aktif).');
+        showNotice('Saldo Virtual dikosongkan ke Rp 0. Isi lagi lewat Bank-Bankan.');
       },
     },
     'clear-orders': {
@@ -748,14 +748,14 @@ export const AkunView: React.FC<AkunViewProps> = ({
       },
     },
     'reset-all': {
-      title: 'Reset Total Semua Data Aplikasi?',
+      title: 'Reset & Kosongkan Semua Data Akun?',
       description:
-        'Semua e-ticket, kontrak jasa, item tersimpan, Travel Plan, promo terklaim, serta pengaturan dikembalikan ke setelan awal TravelHalu (Saldo Rp 999 Triliun).',
-      confirmLabel: 'Ya, Reset Total Aplikasi',
+        'Semua e-ticket, kontrak jasa, item tersimpan, Travel Plan, promo terklaim, dan saldo akan dikosongkan total (Rp 0). Untuk mengisi saldo lagi, kamu bisa transfer dari Bank-Bankan.',
+      confirmLabel: 'Ya, Kosongkan Semua Data',
       danger: true,
       run: () => {
         onResetAllAppData();
-        showNotice('Seluruh data aplikasi TravelHalu berhasil dikembalikan ke kondisi awal.');
+        showNotice('Semua data akun dan saldo berhasil dikosongkan (Rp 0). Isi saldo lewat Bank-Bankan.');
       },
     },
   };
@@ -845,7 +845,7 @@ export const AkunView: React.FC<AkunViewProps> = ({
                 className="min-h-[44px] px-5 rounded-xl th-btn-cta text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" />
-                <span>Isi Saldo Simulasi</span>
+                <span>Isi Saldo (Bank-Bankan)</span>
               </button>
               <button
                 type="button"
@@ -858,18 +858,18 @@ export const AkunView: React.FC<AkunViewProps> = ({
                 }`}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset Saldo Rp 0</span>
+                <span>Kosongkan Rp 0</span>
               </button>
             </div>
           </div>
 
           {isBankrupt ? (
             <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-800">
-              Mode Bangkrut Simulasi aktif (Rp 0). Tenang, Anda bisa menekan tombol Isi Saldo Simulasi kapan saja untuk kembali jadi triliuner.
+              Saldo HaluPay sedang kosong (Rp 0). Silakan klik tombol Isi Saldo (Bank-Bankan) untuk mengisi saldo kembali.
             </div>
           ) : (
             <p className="text-xs text-slate-500 border-t border-slate-100 pt-3">
-              Saldo ini hanya bersifat simulasi hiburan. Gunakan sesuka hati atau coba reset ke Rp 0 untuk merasakan sensasi bangkrut virtual.
+              Saldo ini hanya bersifat simulasi hiburan. Jika kosong atau direset ke Rp 0, kamu bisa isi ulang lewat transfer dari Bank-Bankan.
             </p>
           )}
         </div>
@@ -1142,10 +1142,10 @@ export const AkunView: React.FC<AkunViewProps> = ({
             <div className="border-t border-slate-200/70 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-1">
               <div>
                 <div className="text-sm font-bold text-rose-700">
-                  Reset Semua Data Aplikasi ke Awal
+                  Reset & Kosongkan Semua Data Akun
                 </div>
                 <div className="text-xs text-slate-500">
-                  Bersihkan seluruh riwayat, kembalikan saldo Rp 999 Triliun, dan muat ulang pengaturan bawaan.
+                  Kosongkan semua e-ticket, kontrak jasa, item tersimpan, promo, dan reset saldo menjadi Rp 0 (isi ulang lewat Bank-Bankan).
                 </div>
               </div>
               <button
@@ -1161,7 +1161,7 @@ export const AkunView: React.FC<AkunViewProps> = ({
         </div>
       </div>
 
-      {/* Top Up Modal */}
+      {/* Top Up Modal (Bank-Bankan) */}
       {topUpOpen && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
@@ -1169,47 +1169,55 @@ export const AkunView: React.FC<AkunViewProps> = ({
           aria-modal="true"
         >
           <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 className="text-lg font-extrabold text-slate-900">Isi Saldo HaluPay (Simulasi)</h3>
+            <h3 className="text-lg font-extrabold text-slate-900">
+              Isi Saldo dari Bank-Bankan
+            </h3>
             <p className="text-xs text-slate-500">
-              Pilih nominal tambahan triliunan rupiah dan sumber dana simulasi Anda:
+              Pilih Bank-Bankan pengirim dan nominal transfer simulasi ke Saldo HaluPay Anda:
             </p>
-
-            <div className="grid grid-cols-3 gap-2">
-              {[100, 500, 1000].map((amt) => (
-                <button
-                  key={amt}
-                  type="button"
-                  onClick={() => setSelectedTopUp(amt)}
-                  className={`py-2.5 px-2 rounded-xl border text-xs font-extrabold font-mono-tabular cursor-pointer ${
-                    selectedTopUp === amt
-                      ? 'border-[var(--th-primary)] bg-[var(--th-primary-soft)] text-[var(--th-primary)]'
-                      : 'border-slate-200 text-slate-700'
-                  }`}
-                >
-                  +{amt} Triliun
-                </button>
-              ))}
-            </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-600 mb-1.5">
-                Sumber Dana Simulasi
+                Pilih Bank-Bankan Pengirim
               </label>
               <select
                 value={sourceName}
                 onChange={(e) => setSourceName(e.target.value)}
                 className="w-full min-h-[44px] px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 bg-white"
               >
-                <option value="Mesin Cetak Uang Pribadi">Mesin Cetak Uang Pribadi</option>
-                <option value="Warisan Nenek Moyang ke-9">Warisan Nenek Moyang ke-9</option>
-                <option value="Dividen Saham Perusahaan Halu">Dividen Saham Perusahaan Halu</option>
-                <option value="Menang Arisan Konglomerat">Menang Arisan Konglomerat</option>
+                <option value="BCW (Bank Central Wacana)">BCW (Bank Central Wacana)</option>
+                <option value="BRU (Bank Rakyat Uang-Uangan)">BRU (Bank Rakyat Uang-Uangan)</option>
+                <option value="Bank Minderi Sejahtera">Bank Minderi Sejahtera</option>
+                <option value="BKN (Bank Kurang Nyata)">BKN (Bank Kurang Nyata)</option>
+                <option value="Bank Halu Internasional (BHI)">Bank Halu Internasional (BHI)</option>
               </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-600 mb-1.5">
+                Nominal Transfer (Triliun Rupiah)
+              </label>
+              <div className="grid grid-cols-4 gap-2">
+                {[50, 100, 500, 1000].map((amt) => (
+                  <button
+                    key={amt}
+                    type="button"
+                    onClick={() => setSelectedTopUp(amt)}
+                    className={`py-2.5 px-1.5 rounded-xl border text-xs font-extrabold font-mono-tabular cursor-pointer ${
+                      selectedTopUp === amt
+                        ? 'border-[var(--th-primary)] bg-[var(--th-primary-soft)] text-[var(--th-primary)]'
+                        : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    +{amt} T
+                  </button>
+                ))}
+              </div>
             </div>
 
             {topUpSuccess ? (
               <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-center text-xs font-bold text-emerald-700">
-                Berhasil menambahkan +{selectedTopUp} Triliun dari {sourceName}!
+                Transfer +{selectedTopUp} Triliun dari {sourceName} berhasil masuk ke Saldo HaluPay!
               </div>
             ) : (
               <div className="flex gap-2.5 pt-2">
@@ -1225,7 +1233,7 @@ export const AkunView: React.FC<AkunViewProps> = ({
                   onClick={handleConfirmTopUp}
                   className="flex-1 min-h-[44px] rounded-xl th-btn-cta text-xs font-extrabold cursor-pointer"
                 >
-                  Tambah Saldo Sekarang
+                  Transfer Sekarang
                 </button>
               </div>
             )}

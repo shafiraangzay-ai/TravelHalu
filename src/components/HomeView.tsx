@@ -29,6 +29,7 @@ import {
   getAgentBriefing,
   getDestinationPool,
   getOriginPool,
+  resolveSeatsForPassengers,
 } from '../data/travelData';
 import { CityOption, MainTab, SearchCategory, SearchParams, SeatMapMode } from '../types';
 import { formatMiliarShort, formatTriliunBalance } from '../utils/formatters';
@@ -249,10 +250,25 @@ export const HomeView: React.FC<HomeViewProps> = ({
     },
   ];
 
+  const activeSeatMode: SeatMapMode =
+    searchParams.category === 'kereta'
+      ? 'kereta'
+      : searchParams.category === 'jet'
+        ? 'jet'
+        : searchParams.category === 'yacht'
+          ? 'yacht'
+          : 'pesawat';
+
   const handlePassengerChange = (val: number) => {
     const safe = Math.max(1, Math.min(500, Math.floor(val || 1)));
     setPassengerDraft(String(safe));
-    onUpdateSearch({ ...searchParams, passengers: safe });
+    onUpdateSearch({
+      ...searchParams,
+      passengers: safe,
+      preferredSeat: searchParams.preferredSeat
+        ? resolveSeatsForPassengers(activeSeatMode, safe, searchParams.preferredSeat)
+        : undefined,
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -502,12 +518,24 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         }
                         const capped = Math.max(1, Math.min(500, parseInt(digits, 10)));
                         setPassengerDraft(String(capped));
-                        onUpdateSearch({ ...searchParams, passengers: capped });
+                        onUpdateSearch({
+                          ...searchParams,
+                          passengers: capped,
+                          preferredSeat: searchParams.preferredSeat
+                            ? resolveSeatsForPassengers(activeSeatMode, capped, searchParams.preferredSeat)
+                            : undefined,
+                        });
                       }}
                       onBlur={() => {
                         if (!passengerDraft || parseInt(passengerDraft, 10) < 1) {
                           setPassengerDraft('1');
-                          onUpdateSearch({ ...searchParams, passengers: 1 });
+                          onUpdateSearch({
+                            ...searchParams,
+                            passengers: 1,
+                            preferredSeat: searchParams.preferredSeat
+                              ? resolveSeatsForPassengers(activeSeatMode, 1, searchParams.preferredSeat)
+                              : undefined,
+                          });
                         }
                       }}
                       aria-label="Jumlah penumpang"
@@ -885,18 +913,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
       />
 
       <SeatMapModal
-        key={`home-seat-${seatModalOpen}-${searchParams.category}`}
+        key={`home-seat-${seatModalOpen}-${searchParams.category}-${searchParams.passengers}`}
         isOpen={seatModalOpen}
-        initialMode={
-          searchParams.category === 'kereta'
-            ? 'kereta'
-            : searchParams.category === 'jet'
-              ? 'jet'
-              : searchParams.category === 'yacht'
-                ? 'yacht'
-                : 'pesawat'
-        }
-        initialSeat={(searchParams.preferredSeat ?? '1A').split(' ')[0]}
+        initialMode={activeSeatMode}
+        initialSeat={searchParams.preferredSeat ?? '1A'}
+        passengerCount={searchParams.passengers}
         onConfirmSeat={handleConfirmSeatFromHome}
         onClose={() => setSeatModalOpen(false)}
       />

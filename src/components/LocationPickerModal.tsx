@@ -75,7 +75,7 @@ export const LocationPickerModal: React.FC<LocationPickerModalProps> = ({
           ? 'Pilih stasiun tujuan kereta cepat & panoramic mewah Indonesia hingga dunia'
           : 'Pilih stasiun keberangkatan kereta Sultan di Indonesia'
         : isDestination
-          ? 'Semua destinasi nyata dunia & Indonesia dengan bandara parodi eksklusif'
+          ? 'Semua destinasi nyata dunia & Indonesia dengan bandara resmi'
           : 'Pilih bandara keberangkatan awal Anda di Indonesia';
 
   const searchPlaceholder = isYacht
